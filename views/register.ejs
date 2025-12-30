@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Minimal Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <a href="/blogs">Minimal Blog</a>
+      </div>
+      <div class="nav-links">
+        <a href="/login" class="nav-link">Login</a>
+        <a href="/register" class="nav-link btn-outlined">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="auth-container">
+      <div class="auth-card">
+        <h1>Create Account</h1>
+        <p class="auth-subtitle">Join our blogging community</p>
+
+        <% if (typeof errors != 'undefined') { %>
+          <% errors.forEach(function(error) { %>
+            <div class="error-message"><%= error.msg %></div>
+          <% }); %>
+        <% } %>
+        <% if (success_msg != '') { %>
+          <div class="success-message"><%= success_msg %></div>
+        <% } %>
+        <% if (error_msg != '') { %>
+          <div class="error-message"><%= error_msg %></div>
+        <% } %>
+        <% if (error != '') { %>
+          <div class="error-message"><%= error %></div>
+        <% } %>
+
+        <form action="/register" method="POST" class="auth-form">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              placeholder="Enter your name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              placeholder="Enter your email"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              placeholder="Create a password (min 6 characters)"
+              minlength="6"
+              required
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Sign Up</button>
+        </form>
+
+        <p class="auth-footer">
+          Already have an account? <a href="/login">Login here</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <%= new Date().getFullYear() %> Minimal Blog. A clean blogging platform.</p>
+    </div>
+  </footer>
+</body>
+</html>
